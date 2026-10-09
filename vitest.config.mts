@@ -1,7 +1,7 @@
 import { defineConfig } from "vitest/config";
 import { fileURLToPath } from "node:url";
 import "dotenv/config";
-import { testDatabaseUrl } from "./tests/db/database-url";
+import { testDatabaseUrl } from "./tests/db/database-url.mts";
 
 /**
  * Two suites:

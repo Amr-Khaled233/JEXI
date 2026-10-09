@@ -452,7 +452,7 @@ export function customerOrderPlacedEmail(order: EmailOrder, brand: EmailBrand, o
     helpLine(brand);
 
   const textSteps = awaitingFee
-    ? `To confirm your order:\n1. Send ${formatMoney(order.shippingFee)} to ${opts.paymentPhone}\n2. Send us the screenshot with your order number\n3. We confirm your order and email you. The remaining ${formatMoney(order.total - order.shippingFee)} is paid in cash on delivery.\n\n`
+    ? `To confirm your order:\n1. Send ${formatMoney(order.shippingFee)} to ${opts.paymentPhone} by InstaPay or Vodafone Cash\n2. Send us the screenshot with your order number\n3. We confirm your order and email you. The remaining ${formatMoney(order.total - order.shippingFee)} is paid in cash on delivery.\n\n`
     : "We will confirm your order shortly and email you as soon as we do.\n\n";
 
   return {

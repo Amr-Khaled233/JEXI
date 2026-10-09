@@ -11,7 +11,11 @@ import { Alert } from "@/components/ui/field";
 import { reservesStock } from "@/lib/constants";
 import { db } from "@/lib/db";
 import { formatMoney } from "@/lib/money";
-import { formatDate, whatsappUrl } from "@/lib/utils";
+import { formatDate } from "@/lib/utils";
+import { getSettings } from "@/lib/settings";
+import { orderWhatsappLink } from "@/lib/whatsapp";
+import { WhatsAppIcon } from "@/components/social-icons";
+import { buttonClasses } from "@/components/ui/button";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -27,8 +31,11 @@ export default async function AdminOrderPage({ params }: Props) {
   });
   if (!order) notFound();
 
-  const previousOrders = await db.order.count({ where: { email: order.email, id: { not: order.id } } });
-  const whatsapp = whatsappUrl(order.phone);
+  const [previousOrders, settings] = await Promise.all([
+    db.order.count({ where: { email: order.email, id: { not: order.id } } }),
+    getSettings(),
+  ]);
+  const whatsapp = orderWhatsappLink(order, { storeName: settings.storeName, paymentPhone: settings.paymentPhone });
 
   return (
     <>
@@ -48,9 +55,18 @@ export default async function AdminOrderPage({ params }: Props) {
 
       {order.status === "PENDING" && (
         <Alert tone="warning" className="mb-6">
-          {order.shippingFee > 0
-            ? `Waiting for ${formatMoney(order.shippingFee)} shipping from the customer. Confirm the order once the transfer arrives, and they get their confirmation email.`
-            : "Shipping is free on this order, so confirm it whenever you're ready. The customer gets their confirmation email then."}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span>
+              {order.shippingFee > 0
+                ? `Waiting for ${formatMoney(order.shippingFee)} shipping from the customer. Confirm the order once the transfer arrives, and they get their confirmation email.`
+                : "Shipping is free on this order, so confirm it whenever you're ready. The customer gets their confirmation email then."}
+            </span>
+            {whatsapp && (
+              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={buttonClasses("outline", "sm", "shrink-0 whitespace-nowrap")}>
+                <WhatsAppIcon className="size-4" /> Ask on WhatsApp
+              </a>
+            )}
+          </div>
         </Alert>
       )}
 

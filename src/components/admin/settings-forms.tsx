@@ -73,9 +73,9 @@ export function SettingsForm({ initial, isOwner }: { initial: SettingsValues; is
             <Input id="whatsapp" name="whatsapp" defaultValue={initial.whatsapp ?? ""} placeholder="01XXXXXXXXX" />
           </Field>
           <Field
-            label="Shipping fee number"
+            label="Shipping fee number (InstaPay / Vodafone Cash)"
             htmlFor="paymentPhone"
-            hint="The wallet or phone number customers send the shipping fee to before you confirm their order. Shown at checkout and on the order page."
+            hint="The number customers send the shipping fee to before you confirm their order. It appears at checkout, on the order page, in their email, and in the WhatsApp message you send them from Orders."
           >
             <Input id="paymentPhone" name="paymentPhone" defaultValue={initial.paymentPhone ?? ""} placeholder="01XXXXXXXXX" />
           </Field>

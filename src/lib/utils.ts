@@ -29,12 +29,14 @@ export function isValidEgyptianMobile(input: string): boolean {
 /**
  * wa.me link for an Egyptian number, or null when there are no digits to dial.
  * A leading 0 is kept, not dropped: 01012345678 becomes 201012345678, where that
- * 0 is already the second digit of Egypt's +20.
+ * 0 is already the second digit of Egypt's +20. Pass `message` to open the chat
+ * with it already typed.
  */
-export function whatsappUrl(number: string | null | undefined): string | null {
+export function whatsappUrl(number: string | null | undefined, message?: string | null): string | null {
   const digits = (number ?? "").replace(/\D/g, "");
   if (!digits) return null;
-  return `https://wa.me/${digits.startsWith("0") ? `2${digits}` : digits}`;
+  const to = digits.startsWith("0") ? `2${digits}` : digits;
+  return `https://wa.me/${to}${message ? `?text=${encodeURIComponent(message)}` : ""}`;
 }
 
 export function formatDate(date: Date | string, withTime = false): string {

@@ -8,6 +8,7 @@ import { EmptyState, PageTitle } from "@/components/admin/ui";
 import { OPEN_ORDER_STATUSES, ORDER_STATUS_KEYS, type OrderStatusKey } from "@/lib/constants";
 import { db } from "@/lib/db";
 import { formatMoney } from "@/lib/money";
+import { getSettings } from "@/lib/settings";
 
 export const metadata: Metadata = { title: "Orders" };
 
@@ -33,7 +34,8 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
       : {}),
   };
 
-  const [orders, total, all, active, revenue] = await Promise.all([
+  const [settings, orders, total, all, active, revenue] = await Promise.all([
+    getSettings(),
     db.order.findMany({
       where,
       orderBy: { createdAt: "desc" },
@@ -106,6 +108,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
             promoCode: o.promoCode,
             items: o.items,
           }))}
+          store={{ storeName: settings.storeName, paymentPhone: settings.paymentPhone }}
         />
       )}
 

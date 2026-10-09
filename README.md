@@ -100,6 +100,14 @@ If any step fails, nothing is saved. Emails are sent after the response, using `
 ### Order statuses
 `Pending → Confirmed → Shipped → Delivered`, or `Cancelled`. The customer sees these as a progress line on their order page and on Track Order.
 
+**Messaging a customer:** every order in **Admin → Orders** has a WhatsApp icon, and a
+pending one also has an **Ask on WhatsApp** button on its page. Either opens a chat
+with that customer, with an Arabic message already written: their name, the order
+number, what they ordered, the total, and, while the order is still pending and a
+fee is owed, the shipping fee with the number from **Settings → Shipping fee
+number** and a line saying InstaPay or Vodafone Cash. Once the order is confirmed
+the message drops the request, so nobody is asked twice for money they already sent.
+
 **How an order is confirmed:** the customer pays for the pieces in cash on delivery, but sends the **shipping fee** up front. At checkout, on their order page, and in the email they get the moment they order, they're told to send the fee to the number in **Settings → Shipping fee number** and to send the screenshot on WhatsApp. When the money arrives, you set the order to **Confirmed** in the dashboard.
 
 - Every change is saved to the order's timeline, which both the admin and the customer can see.

@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { Client } from "pg";
-import { testDatabaseUrl } from "./database-url";
+import { testDatabaseUrl } from "./database-url.mts";
 
 // Run the CLI's entry point with this same node binary: no shell, so the command
 // behaves identically on Windows and on CI.

@@ -14,6 +14,8 @@ import { Select } from "@/components/ui/field";
 import { ORDER_STATUS_KEYS, ORDER_STATUSES, reservesStock, type OrderStatusKey } from "@/lib/constants";
 import { formatMoney } from "@/lib/money";
 import { formatDate } from "@/lib/utils";
+import { orderWhatsappLink, type WhatsappStore } from "@/lib/whatsapp";
+import { WhatsAppIcon } from "@/components/social-icons";
 
 export type OrderRow = {
   id: string;
@@ -35,7 +37,27 @@ export type OrderRow = {
   items: { id: string; name: string; colorName: string | null; image: string | null; quantity: number; unitPrice: number; lineTotal: number }[];
 };
 
-export function OrdersTable({ orders }: { orders: OrderRow[] }) {
+/** Opens WhatsApp with the customer, the order already written out. */
+function WhatsappOrderButton({ order, store, compact }: { order: OrderRow; store: WhatsappStore; compact?: boolean }) {
+  const href = orderWhatsappLink(order, store);
+  if (!href) return null;
+  const label = `Message ${order.customerName} on WhatsApp`;
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
+      title={label}
+      className={buttonClasses("ghost", compact ? "sm" : "md", compact ? "px-2.5 text-success hover:text-success" : "text-success")}
+    >
+      <WhatsAppIcon className="size-4" />
+      {!compact && "WhatsApp"}
+    </a>
+  );
+}
+
+export function OrdersTable({ orders, store }: { orders: OrderRow[]; store: WhatsappStore }) {
   const [openId, setOpenId] = useState<string | null>(null);
   const selected = orders.find((o) => o.id === openId) ?? null;
 
@@ -50,7 +72,7 @@ export function OrdersTable({ orders }: { orders: OrderRow[] }) {
             <th className="w-20">Items</th>
             <th>Total</th>
             <th>Status</th>
-            <th className="w-28">Actions</th>
+            <th className="w-32">Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -82,6 +104,7 @@ export function OrdersTable({ orders }: { orders: OrderRow[] }) {
               </td>
               <td onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
                 <div className="flex items-center gap-1">
+                  <WhatsappOrderButton order={o} store={store} compact />
                   <Link href={`/admin/orders/${o.id}`} aria-label={`Edit order ${o.orderNumber}`} title="Edit order" className={buttonClasses("ghost", "sm", "px-2.5")}>
                     <Pencil className="size-3.5" />
                   </Link>
@@ -92,12 +115,12 @@ export function OrdersTable({ orders }: { orders: OrderRow[] }) {
           ))}
         </tbody>
       </Table>
-      {selected && <OrderQuickView order={selected} onClose={() => setOpenId(null)} />}
+      {selected && <OrderQuickView order={selected} store={store} onClose={() => setOpenId(null)} />}
     </>
   );
 }
 
-function OrderQuickView({ order, onClose }: { order: OrderRow; onClose: () => void }) {
+function OrderQuickView({ order, store, onClose }: { order: OrderRow; store: WhatsappStore; onClose: () => void }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [message, setMessage] = useState<{ tone: "error" | "success"; text: string } | null>(null);
@@ -227,7 +250,8 @@ function OrderQuickView({ order, onClose }: { order: OrderRow; onClose: () => vo
           </dl>
         </div>
 
-        <footer className="flex flex-wrap justify-end gap-3 border-t border-border px-5 py-4 sm:px-7">
+        <footer className="flex flex-wrap items-center justify-end gap-3 border-t border-border px-5 py-4 sm:px-7">
+          <WhatsappOrderButton order={order} store={store} />
           <button type="button" onClick={onClose} className={buttonClasses("outline", "md")}>
             Close
           </button>

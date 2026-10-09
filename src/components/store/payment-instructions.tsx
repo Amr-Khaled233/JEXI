@@ -78,7 +78,8 @@ export function PaymentInstructions({
             Send the shipping fee of <strong className="text-fg">{formatMoney(shippingFee)}</strong> to{" "}
             <strong className="inline-flex items-center gap-1 whitespace-nowrap text-fg tabular-nums">
               <Smartphone className="size-3.5 text-gold" /> {paymentPhone}
-            </strong>
+            </strong>{" "}
+            <span className="text-muted">by InstaPay or Vodafone Cash</span>
           </span>
         </li>
         <li className="flex gap-3">
