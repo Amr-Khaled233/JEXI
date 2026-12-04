@@ -2,11 +2,12 @@
 // store settings and the first admin user. Safe to run more than once.
 import "dotenv/config";
 import bcrypt from "bcryptjs";
+import { withVerifiedSsl } from "../src/lib/db-url";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient, type ProductTag } from "../src/generated/prisma/client";
 import { GOVERNORATES } from "../src/lib/constants";
 
-const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }) });
+const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: withVerifiedSsl(process.env.DATABASE_URL!) }) });
 const egp = (n: number) => Math.round(n * 100);
 
 const CATEGORIES = [
