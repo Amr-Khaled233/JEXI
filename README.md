@@ -1,5 +1,9 @@
 # JEXI Accessories
 
+![jexi cover](docs/cover.png)
+
+**Live:** https://jexi-store.vercel.app · Jewelry e-commerce storefront and admin dashboard.
+
 E-commerce storefront and admin dashboard for **JEXI Accessories**, a jewelry brand. Built with Next.js 16 (App Router, TypeScript), Tailwind CSS 4, Prisma 7 and PostgreSQL.
 
 - **Storefront:** home, category pages with filters and sorting, product pages, Gift Boxes, cart with promo codes, checkout (Cash on Delivery), order confirmation, and order tracking by email (no customer accounts or passwords).
