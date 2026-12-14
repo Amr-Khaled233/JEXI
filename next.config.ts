@@ -24,6 +24,10 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_BLOB_UPLOADS: process.env.BLOB_READ_WRITE_TOKEN ? "1" : "",
   },
   images: {
+    // Serve images as-is. The Vercel Image Optimization quota on this account
+    // ran out and /_next/image answered 402, which left the hero and product
+    // photos blank. Bundled images are already small WebP/JPEG files.
+    unoptimized: true,
     // Bundled sample images, brand assets, and local uploads (served by the /uploads route).
     localPatterns: [{ pathname: "/samples/**" }, { pathname: "/brand/**" }, { pathname: "/uploads/**" }],
     // Admin uploads stored on Vercel Blob.
